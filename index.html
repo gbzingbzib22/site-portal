@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Envie problemas da sua escola para a SEDUC e os órgãos responsáveis.">
+  <title>Voz da Escola – seu relato chega a quem pode resolver</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="pular" href="#relatar">Ir para o formulário</a>
+
+  <header class="nav">
+    <a class="logo" href="#topo"><span class="logo-cubo"></span>Voz da Escola</a>
+    <nav aria-label="Principal">
+      <a href="#como">Como funciona</a>
+      <a href="#orgaos">Órgãos</a>
+      <a href="#duvidas">Dúvidas</a>
+      <a class="btn btn-giz" href="#relatar">Relatar agora</a>
+    </nav>
+  </header>
+
+  <main id="topo">
+    <section class="hero">
+      <div class="hero-texto">
+        <h1>Seu relato chega a quem pode resolver</h1>
+        <p>Goteira, merenda ruim, falta de professor, insegurança. Descreva o problema em quatro passos e o site monta a mensagem certa para cada órgão.</p>
+        <div class="hero-acoes">
+          <a class="btn btn-giz" href="#relatar">Relatar um problema</a>
+          <a class="btn btn-claro" href="#orgaos">Conhecer os órgãos</a>
+        </div>
+      </div>
+      <div class="cena" aria-hidden="true">
+        <div class="cubo">
+          <div class="face f1">🍽️<small>Merenda</small></div>
+          <div class="face f2">🏫<small>Estrutura</small></div>
+          <div class="face f3">🛡️<small>Segurança</small></div>
+          <div class="face f4">🚌<small>Transporte</small></div>
+          <div class="face f5">📚<small>Professor</small></div>
+          <div class="face f6">💧<small>Higiene</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="como" class="secao">
+      <h2>Como funciona</h2>
+      <ol class="passos-como">
+        <li class="tilt"><b>1</b><h3>Descreva</h3><p>Escolha o tipo de problema e conte o que acontece, onde e desde quando.</p></li>
+        <li class="tilt"><b>2</b><h3>Revise</h3><p>O site gera uma mensagem formal e indica os órgãos corretos.</p></li>
+        <li class="tilt"><b>3</b><h3>Envie</h3><p>Mande por e-mail ou WhatsApp, copie o texto ou imprima.</p></li>
+      </ol>
+    </section>
+
+    <section id="relatar" class="secao">
+      <h2>Faça seu relato</h2>
+      <div class="assistente">
+        <div class="progresso" aria-hidden="true"><div id="barra"></div></div>
+        <ol class="etapas" id="etapas" aria-label="Etapas">
+          <li>Problema</li><li>Escola</li><li>Detalhes</li><li>Enviar</li>
+        </ol>
+
+        <form id="form" novalidate>
+          <fieldset class="passo" data-passo="1">
+            <legend>Qual é o tipo de problema?</legend>
+            <div class="cats" id="cats"></div>
+          </fieldset>
+
+          <fieldset class="passo" data-passo="2" hidden>
+            <legend>Onde aconteceu?</legend>
+            <label>Nome da escola
+              <input id="escola" type="text" placeholder="Ex.: Unidade Escolar ...">
+            </label>
+            <div class="duas">
+              <label>Cidade <input id="cidade" type="text" value="Teresina"></label>
+              <label>Quando aconteceu? <input id="data" type="date"></label>
+            </div>
+            <label class="check"><input id="risco" type="checkbox"> Existe risco para a saúde ou a segurança de alunos</label>
+          </fieldset>
+
+          <fieldset class="passo" data-passo="3" hidden>
+            <legend>Conte os detalhes</legend>
+            <label>Descrição do problema
+              <textarea id="descricao" rows="6" maxlength="1200" placeholder="O que acontece, em qual lugar da escola e há quanto tempo."></textarea>
+              <small><span id="contador">0</span>/1200 caracteres (mínimo 20)</small>
+            </label>
+            <label class="check"><input id="anonimo" type="checkbox" checked> Enviar sem meu nome</label>
+            <label id="bloco-nome" hidden>Seu nome <input id="nome" type="text"></label>
+            <p class="aviso">Não escreva CPF, telefone ou endereço de alunos. Se você tem menos de 18 anos, peça ajuda a um responsável ao enviar.</p>
+          </fieldset>
+
+          <div class="passo" data-passo="4" hidden>
+            <h3 class="legenda">Sua mensagem está pronta</h3>
+            <p class="ref">Código de referência: <strong id="ref"></strong></p>
+            <h4>Para quem enviar</h4>
+            <ul id="orgaos-lista" class="lista-orgaos"></ul>
+            <h4>Mensagem</h4>
+            <textarea id="mensagem" rows="12" aria-label="Texto da mensagem"></textarea>
+            <div class="acoes">
+              <a id="btn-email" class="btn btn-escuro" href="#">✉️ E-mail</a>
+              <a id="btn-whats" class="btn btn-verde" href="#" target="_blank" rel="noopener">💬 WhatsApp</a>
+              <button id="btn-copiar" type="button" class="btn btn-claro">📋 Copiar</button>
+              <button id="btn-imprimir" type="button" class="btn btn-claro">🖨️ Imprimir</button>
+            </div>
+            <p id="status" class="ok" role="status"></p>
+          </div>
+
+          <p id="erro" class="erro" role="alert" hidden></p>
+          <div class="nav-passos" id="nav-passos">
+            <button type="button" id="voltar" class="btn btn-claro" hidden>Voltar</button>
+            <button type="button" id="avancar" class="btn btn-escuro">Continuar</button>
+          </div>
+          <button type="button" id="novo" class="btn btn-giz" hidden>Fazer outro relato</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="orgaos" class="secao">
+      <h2>Quem recebe seu relato</h2>
+      <p class="sub">Toque em um cartão para ver quando acionar cada órgão.</p>
+      <div class="flips" id="flips"></div>
+    </section>
+
+    <section id="duvidas" class="secao estreita">
+      <h2>Dúvidas frequentes</h2>
+      <details><summary>O site envia a mensagem sozinho?</summary><p>Não. Ele monta o texto e abre o seu e-mail ou WhatsApp. Quem aperta enviar é você.</p></details>
+      <details><summary>Meu nome aparece?</summary><p>Só se você desmarcar a opção de envio sem nome. Mesmo assim, o nome fica apenas na mensagem que você enviar.</p></details>
+      <details><summary>O que é o código de referência?</summary><p>É um código gerado neste aparelho para você identificar o relato na conversa com os órgãos. Não é um protocolo oficial.</p></details>
+      <details><summary>E se houver perigo imediato?</summary><p>Não use o site. Ligue 193 (Bombeiros) ou 190 (Polícia Militar).</p></details>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <p>Voz da Escola é uma ferramenta de apoio e não substitui os canais oficiais.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
